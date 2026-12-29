@@ -3,9 +3,9 @@ import catalog from '../data/catalog.json'
 
 export const ALL_SONGS = catalog as Song[]
 
-/** Capa de datos de sala. Fase 1: implementación local (mismo dispositivo).
- *  Fase 2: sustituir por SupabaseRoomService con la misma interfaz,
- *  usando VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY. */
+/** Catálogo y códigos de sala. El multijugador real vive en
+ *  services/supabaseRoom.ts; sin variables de Supabase, la app usa
+ *  el modo demo local en el mismo dispositivo. */
 export interface RoomService {
   createRoomCode(): string
   filterSongs(filters: Filters): Song[]
