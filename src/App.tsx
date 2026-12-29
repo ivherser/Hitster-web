@@ -129,7 +129,7 @@ export default function App() {
 
   const shareLink = async () => {
     try {
-      await navigator.share({ title: 'Mina Harker', text: `Únete a mi sala de Mina Harker con el código ${code}`, url: shareUrl })
+      await navigator.share({ title: 'Hitster', text: `Únete a mi sala de Hitster con el código ${code}`, url: shareUrl })
     } catch { /* el usuario canceló el menú de compartir */ }
   }
 
@@ -409,7 +409,7 @@ export default function App() {
 
   return (
     <main className="app">
-      <header><h1>Mina Harker</h1><p>Coloca cada canción en tu línea de tiempo</p></header>
+      <header><h1>Hitster</h1><p>Coloca cada canción en tu línea de tiempo</p></header>
       {error && <p className="error" role="alert">{error}</p>}
 
       {phase === 'home' && (
@@ -425,7 +425,7 @@ export default function App() {
       {phase === 'create' && (
         <section className="card">
           <h2>Crear sala</h2>
-          <label className="field">Tu nombre<input value={hostName} onChange={e => setHostName(e.target.value)} placeholder="Iván" /></label>
+          <label className="field">Tu nombre<input value={hostName} onChange={e => setHostName(e.target.value)} placeholder="Mina Harker" /></label>
           <h3>Categorías</h3>
           {filterField('Género', 'genre', 'Todos')}
           {filterField('País', 'country', 'Todos')}
@@ -448,7 +448,7 @@ export default function App() {
         <section className="card">
           <h2>Unirse a una sala</h2>
           <label className="field">Código de sala<input value={joinCode} onChange={e => setJoinCode(e.target.value.toUpperCase())} placeholder="ABC12" maxLength={5} /></label>
-          <label className="field">Tu nombre<input value={joinName} onChange={e => setJoinName(e.target.value)} placeholder="Iván" /></label>
+          <label className="field">Tu nombre<input value={joinName} onChange={e => setJoinName(e.target.value)} placeholder="Mina Harker" /></label>
           <p className="hint">{online
             ? 'Entrarás en la misma sala que tus amigos, desde tu móvil.'
             : 'Sin Supabase configurado, el código abre una sala de espera local en este dispositivo.'}</p>
@@ -483,7 +483,7 @@ export default function App() {
               <p className="hint">Comparte el enlace o el código. En la demo, añade aquí a los jugadores que jugarán en este dispositivo.</p>
               {names.map((n, i) => (
                 <label className="field" key={i}>Jugador {i + 1}
-                  <input value={n} onChange={e => setNames(names.map((x, j) => j === i ? e.target.value : x))} />
+                  <input value={n} onChange={e => setNames(names.map((x, j) => j === i ? e.target.value : x))} placeholder="Mina Harker" />
                 </label>
               ))}
               {names.length < MAX_PLAYERS && <button onClick={() => setNames([...names, ''])}>Añadir jugador</button>}
