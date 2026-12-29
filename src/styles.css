@@ -17,3 +17,4 @@ input,select{padding:14px;border-radius:10px;border:1px solid #39415a;background
 .reveal{border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .reveal.ok{background:#173a26}.reveal.bad{background:#3d1a24}
 .winner{font-size:1.3rem;font-weight:700}
+.share-row{display:flex;gap:10px}.share-row button{flex:1}
