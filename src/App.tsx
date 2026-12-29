@@ -1,17 +1,22 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Filters, Phase, Player, Song } from './types'
 import { roomService } from './services/roomService'
 
 const MIN_SONGS = 15
 const shuffle = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5)
 
+const ROOM_PARAM = 'sala'
+const roomFromUrl = () => new URLSearchParams(window.location.search).get(ROOM_PARAM)?.toUpperCase().slice(0, 5) ?? ''
+
 export default function App() {
-  const [phase, setPhase] = useState<Phase>('home')
+  const [phase, setPhase] = useState<Phase>(() => roomFromUrl() ? 'join' : 'home')
   const [hostName, setHostName] = useState('')
   const [filters, setFilters] = useState<Filters>({ genre: 'Todos', country: 'Todos', language: 'Todos', decade: 'Todas' })
   const [target, setTarget] = useState(10)
   const [code, setCode] = useState('')
-  const [joinCode, setJoinCode] = useState('')
+  const [joinCode, setJoinCode] = useState(roomFromUrl)
+  const [joinName, setJoinName] = useState('')
+  const [copied, setCopied] = useState(false)
   const [names, setNames] = useState<string[]>(['', ''])
   const [players, setPlayers] = useState<Player[]>([])
   const [deck, setDeck] = useState<Song[]>([])
@@ -20,6 +25,34 @@ export default function App() {
   const [reveal, setReveal] = useState<{ ok: boolean; song: Song } | null>(null)
   const [playing, setPlaying] = useState(false)
   const audioRef = useRef<HTMLAudioElement | null>(null)
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has(ROOM_PARAM)) {
+      const url = new URL(window.location.href)
+      url.searchParams.delete(ROOM_PARAM)
+      window.history.replaceState(null, '', url)
+    }
+  }, [])
+
+  const shareUrl = code ? `${window.location.origin}${window.location.pathname}?${ROOM_PARAM}=${encodeURIComponent(code)}` : ''
+  const canShare = typeof navigator !== 'undefined' && 'share' in navigator
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2500)
+    } catch {
+      const input = document.getElementById('share-link') as HTMLInputElement | null
+      input?.focus(); input?.select()
+    }
+  }
+
+  const shareLink = async () => {
+    try {
+      await navigator.share({ title: 'Hitster Web', text: `Únete a mi sala de Hitster Web con el código ${code}`, url: shareUrl })
+    } catch { /* el usuario canceló el menú de compartir */ }
+  }
 
   const filtered = useMemo(() => roomService.filterSongs(filters), [filters])
   const enough = filtered.length >= MIN_SONGS
@@ -115,8 +148,9 @@ export default function App() {
         <section className="card">
           <h2>Unirse a una sala</h2>
           <label className="field">Código de sala<input value={joinCode} onChange={e => setJoinCode(e.target.value.toUpperCase())} placeholder="ABC12" maxLength={5} /></label>
+          <label className="field">Tu nombre<input value={joinName} onChange={e => setJoinName(e.target.value)} placeholder="Iván" /></label>
           <p className="hint">En la fase 1 las salas entre dispositivos aún no están conectadas: el código se acepta y pasas a la sala de espera local. En la fase 2 este código unirá móviles vía Supabase.</p>
-          <button className="primary big" disabled={joinCode.length < 4} onClick={() => { setCode(joinCode); setPhase('lobby') }}>Entrar</button>
+          <button className="primary big" disabled={joinCode.length < 4} onClick={() => { setCode(joinCode); setNames([joinName.trim() || 'Jugador 1', '']); setPhase('lobby') }}>Entrar</button>
           <button onClick={() => setPhase('home')}>Volver</button>
         </section>
       )}
@@ -125,7 +159,14 @@ export default function App() {
         <section className="card">
           <h2>Sala de espera</h2>
           <p className="code">{code}</p>
-          <p className="hint">Comparte este código. En la demo, añade aquí a los jugadores que jugarán en este dispositivo.</p>
+          <label className="field">Enlace para unirse
+            <input id="share-link" readOnly value={shareUrl} onFocus={e => e.target.select()} />
+          </label>
+          <div className="share-row">
+            <button onClick={copyLink}>{copied ? 'Enlace copiado' : 'Copiar enlace'}</button>
+            {canShare && <button onClick={shareLink}>Compartir</button>}
+          </div>
+          <p className="hint">Comparte el enlace o el código. En la demo, añade aquí a los jugadores que jugarán en este dispositivo.</p>
           {names.map((n, i) => (
             <label className="field" key={i}>Jugador {i + 1}
               <input value={n} onChange={e => setNames(names.map((x, j) => j === i ? e.target.value : x))} />
