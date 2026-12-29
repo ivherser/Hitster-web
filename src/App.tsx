@@ -50,7 +50,7 @@ export default function App() {
 
   const shareLink = async () => {
     try {
-      await navigator.share({ title: 'Hitster Web', text: `Únete a mi sala de Hitster Web con el código ${code}`, url: shareUrl })
+      await navigator.share({ title: 'Mina Harker', text: `Únete a mi sala de Mina Harker con el código ${code}`, url: shareUrl })
     } catch { /* el usuario canceló el menú de compartir */ }
   }
 
@@ -112,7 +112,7 @@ export default function App() {
 
   return (
     <main className="app">
-      <header><h1>Hitster Web</h1><p>Coloca cada canción en tu línea de tiempo</p></header>
+      <header><h1>Mina Harker</h1><p>Coloca cada canción en tu línea de tiempo</p></header>
 
       {phase === 'home' && (
         <section className="card">
