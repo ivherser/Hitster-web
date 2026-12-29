@@ -12,6 +12,26 @@ jugadores entrando en vivo, turnos y marcador sincronizados y revelado a la vez
 en todos los móviles. Sin Supabase, la app funciona en modo demo local, varios
 jugadores por turnos en el mismo dispositivo.
 
+## Modo competitivo
+
+Al crear la sala se puede activar el interruptor **«Modo competitivo»**. En
+este modo la lista de canciones y la línea de tiempo son **las mismas para
+todos** (una única línea compartida que empieza con 1 carta revelada) y no hay
+turnos: todos escuchan la misma canción y cada jugador puede intentar
+colocarla cuando quiera desde su móvil. El primero que acierte la posición se
+lleva el punto, la carta se añade a la línea compartida y se pasa a la
+siguiente canción para todos. Si un jugador falla, queda bloqueado en esa
+canción hasta la siguiente; si fallan todos, la carta se descarta revelando el
+año. Gana quien primero llegue a los aciertos elegidos al crear la sala
+(5, 8 o 10; por defecto 10). Tras cada revelado, la partida avanza sola a los
+6 segundos (o antes con el botón «Siguiente canción»), sin depender del
+anfitrión. En la demo local, el competitivo se juega pasando el dispositivo:
+intenta un jugador cada vez sobre la línea compartida.
+
+La carrera por acertar primero se resuelve con el mismo control de versión del
+estado: solo cuenta la primera actualización válida; si tu intento llega
+cuando otro ya acertó y la canción cambió, no se te penaliza.
+
 ## Puesta en marcha del multijugador (una sola vez)
 
 1. **Crear la tabla en Supabase.** En el panel de Supabase, entra en
