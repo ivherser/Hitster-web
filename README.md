@@ -107,7 +107,7 @@ o móviles para ver la sincronización. Para probar el build de producción:
   cada opción. Las opciones con menos de 3 canciones salen deshabilitadas con
   el aviso «muy pocas», y si los filtros dejan menos de 15 canciones no se
   puede crear la partida hasta ampliarlos.
-- **Catálogo de prueba**: 39 canciones reales en `src/data/catalog.json`,
+- **Catálogo de prueba**: 70 canciones reales en `src/data/catalog.json`,
   mezcla de éxitos internacionales y en español de los años 70 a hoy, cada una
   con título, artista, año, `previewUrl` de iTunes (30 s), género, país,
   idioma y década.
@@ -117,7 +117,7 @@ o móviles para ver la sincronización. Para probar el build de producción:
 
 Los previews se obtuvieron con la API pública de iTunes Search
 (`https://itunes.apple.com/search?term=...&media=music&entity=song`), sin
-cuenta ni claves. Se verificó que las 39 `previewUrl` responden (HTTP 200).
+cuenta ni claves. Se verificó que las 70 `previewUrl` responden (HTTP 200).
 
 Salvedad: el año que devuelve iTunes (`releaseDate`) a veces corresponde a una
 remasterización o reedición, no a la grabación original. En el catálogo de
@@ -141,7 +141,7 @@ src/
   types.ts                   Song, Filters, Player, RoomState, fases
   services/roomService.ts    Catálogo, filtros y códigos de sala
   services/supabaseRoom.ts   Cliente Supabase: crear/leer/actualizar/suscribir
-  data/catalog.json          Catálogo de prueba (39 canciones)
+  data/catalog.json          Catálogo de prueba (70 canciones)
   styles.css                 Estilos móvil primero
 supabase/schema.sql          Tabla rooms, políticas y realtime
 .env.example                 Variables necesarias (sin valores reales)
