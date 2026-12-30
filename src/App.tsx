@@ -530,7 +530,7 @@ export default function App() {
 
   return (
     <main className="app">
-      <header><h1>Hitster</h1><p>Coloca cada canción en tu línea de tiempo · v1.6</p></header>
+      <header><h1>Hitster</h1><p>Coloca cada canción en tu línea de tiempo · v1.7</p></header>
       {error && <p className="error" role="alert">{error}</p>}
 
       {phase === 'home' && (
